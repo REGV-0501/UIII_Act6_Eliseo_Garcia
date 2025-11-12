@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Actualizar Ingrediente{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Editar Ingrediente</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="nombre_ingrediente" class="form-label">Nombre del Ingrediente</label>
+      <input type="text" name="nombre_ingrediente" id="nombre_ingrediente" value="{{ ingrediente.nombre_ingrediente }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="unidad_medida" class="form-label">Unidad de Medida</label>
+      <input type="text" name="unidad_medida" id="unidad_medida" value="{{ ingrediente.unidad_medida|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="stock_actual" class="form-label">Stock Actual</label>
+      <input type="number" name="stock_actual" id="stock_actual" value="{{ ingrediente.stock_actual }}" class="form-control" min="0" required>
+    </div>
+    <div class="mb-3">
+      <label for="stock_minimo" class="form-label">Stock Mínimo</label>
+      <input type="number" name="stock_minimo" id="stock_minimo" value="{{ ingrediente.stock_minimo }}" class="form-control" min="0" required>
+    </div>
+    <div class="mb-3">
+      <label for="id_proveedor" class="form-label">Proveedor</label>
+      <select class="form-select" id="id_proveedor" name="id_proveedor">
+        <option value="">-- Seleccione un proveedor --</option>
+        {% for proveedor in proveedores %}
+          <option value="{{ proveedor.pk }}" {% if ingrediente.id_proveedor == proveedor %}selected{% endif %}>
+            {{ proveedor.nombre }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary me-2">Actualizar Ingrediente</button>
+    <a href="{% url 'ver_ingredientes' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

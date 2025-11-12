@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Actualizar Cliente{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Editar Cliente</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre</label>
+      <input type="text" name="nombre" id="nombre" value="{{ cliente.nombre }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="apellido" class="form-label">Apellido</label>
+      <input type="text" name="apellido" id="apellido" value="{{ cliente.apellido|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="telefono" class="form-label">Teléfono</label>
+      <input type="text" name="telefono" id="telefono" value="{{ cliente.telefono|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" name="email" id="email" value="{{ cliente.email|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="direccion" class="form-label">Dirección</label>
+      <textarea name="direccion" id="direccion" class="form-control">{{ cliente.direccion|default:"" }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary me-2">Actualizar Cliente</button>
+    <a href="{% url 'ver_clientes' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

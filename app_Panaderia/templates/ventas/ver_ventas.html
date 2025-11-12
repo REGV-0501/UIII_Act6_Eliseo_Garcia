@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Ver Ventas{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Lista de Ventas</h2>
+  <a href="{% url 'agregar_venta' %}" class="btn btn-success mb-3"><i class="bi bi-plus-circle"></i> Crear Nueva Venta</a>
+  {% if ventas %}
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>ID Venta</th>
+          <th>Fecha y Hora</th>
+          <th>Cliente</th>
+          <th>Empleado</th>
+          <th>Total Venta</th>
+          <th>Método Pago</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for venta in ventas %}
+        <tr>
+          <td>{{ venta.id_venta }}</td>
+          <td>{{ venta.fecha_hora|date:"Y-m-d H:i" }}</td>
+          <td>{{ venta.id_cliente.nombre|default:"N/A" }} {{ venta.id_cliente.apellido|default:"" }}</td>
+          <td>{{ venta.id_empleado.nombre|default:"N/A" }} {{ venta.id_empleado.apellido|default:"" }}</td>
+          <td>${{ venta.total_venta }}</td>
+          <td>{{ venta.get_metodo_pago_display }}</td>
+          <td>
+            <a class="btn btn-sm btn-primary me-1" href="{% url 'detalle_venta' venta.pk %}"><i class="bi bi-list-columns-reverse"></i> Detalles</a>
+            <a class="btn btn-sm btn-info me-1" href="{% url 'actualizar_venta' venta.pk %}"><i class="bi bi-pencil-square"></i> Editar</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'borrar_venta' venta.pk %}"><i class="bi bi-trash"></i> Borrar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="alert alert-info mt-3" role="alert">
+    No hay ventas registradas. ¡Empieza creando una!
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

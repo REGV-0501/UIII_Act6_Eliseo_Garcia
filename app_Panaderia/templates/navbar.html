@@ -1,0 +1,69 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'inicio_panaderia' %}">🍞 Sistema de Administración Panadería</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'inicio_panaderia' %}"><i class="bi bi-house-fill"></i> Inicio</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="clientesDrop" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-fill"></i> Clientes
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="clientesDrop">
+            <li><a class="dropdown-item" href="{% url 'agregar_cliente' %}">Agregar Cliente</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_clientes' %}">Ver Clientes</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="proveedoresDrop" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-truck-flatbed"></i> Proveedores
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="proveedoresDrop">
+            <li><a class="dropdown-item" href="{% url 'agregar_proveedor' %}">Agregar Proveedor</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_proveedores' %}">Ver Proveedores</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="empleadosDrop" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-badge"></i> Empleados
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="empleadosDrop">
+            <li><a class="dropdown-item" href="{% url 'agregar_empleado' %}">Agregar Empleado</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_empleados' %}">Ver Empleados</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="inventarioDrop" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-box-seam"></i> Inventario
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="inventarioDrop">
+            <li><a class="dropdown-item" href="{% url 'agregar_ingrediente' %}">Agregar Ingrediente</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_ingredientes' %}">Ver Ingredientes</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'agregar_producto' %}">Agregar Producto</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_productos' %}">Ver Productos</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'agregar_receta' %}">Asignar Ingrediente a Producto</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_recetas' %}">Ver Recetas (Ingredientes de Productos)</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="ventasDrop" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-cart-fill"></i> Ventas
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="ventasDrop">
+            <li><a class="dropdown-item" href="{% url 'agregar_venta' %}">Crear Nueva Venta</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_ventas' %}">Ver Ventas</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

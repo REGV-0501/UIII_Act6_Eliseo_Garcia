@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Borrar Venta{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Confirmar Borrado de Venta</h2>
+  <div class="alert alert-warning" role="alert">
+    <p>¿Estás seguro de que deseas eliminar la venta #<strong>{{ venta.id_venta }}</strong> (Total: ${{ venta.total_venta }})?</p>
+    <p>¡Esta acción es irreversible y también eliminará todos los detalles de venta asociados!</p>
+  </div>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger me-2"><i class="bi bi-trash"></i> Sí, Eliminar</button>
+    <a href="{% url 'ver_ventas' %}" class="btn btn-secondary"><i class="bi bi-x-circle"></i> Cancelar</a>
+  </form>
+</div>
+{% endblock %}

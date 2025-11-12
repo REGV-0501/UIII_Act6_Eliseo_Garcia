@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Actualizar Venta{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Editar Venta #{{ venta.id_venta }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="id_cliente" class="form-label">Cliente</label>
+      <select class="form-select" id="id_cliente" name="id_cliente">
+        <option value="">-- Seleccione un cliente --</option>
+        {% for cliente in clientes %}
+          <option value="{{ cliente.pk }}" {% if venta.id_cliente == cliente %}selected{% endif %}>
+            {{ cliente.nombre }} {{ cliente.apellido|default:"" }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="id_empleado" class="form-label">Empleado</label>
+      <select class="form-select" id="id_empleado" name="id_empleado">
+        <option value="">-- Seleccione un empleado --</option>
+        {% for empleado in empleados %}
+          <option value="{{ empleado.pk }}" {% if venta.id_empleado == empleado %}selected{% endif %}>
+            {{ empleado.nombre }} {{ empleado.apellido|default:"" }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="metodo_pago" class="form-label">Método de Pago</label>
+      <select class="form-select" id="metodo_pago" name="metodo_pago" required>
+        {% for value, label in metodos_pago %}
+          <option value="{{ value }}" {% if venta.metodo_pago == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="total_venta" class="form-label">Total Venta</label>
+      <input type="number" id="total_venta" value="{{ venta.total_venta }}" class="form-control" step="0.01" readonly disabled>
+      <small class="form-text text-muted">El total se calcula automáticamente por los detalles de la venta.</small>
+    </div>
+    <button type="submit" class="btn btn-primary me-2">Actualizar Venta</button>
+    <a href="{% url 'ver_ventas' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

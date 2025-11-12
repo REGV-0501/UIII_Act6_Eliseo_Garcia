@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Ver Proveedores{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Lista de Proveedores</h2>
+  <a href="{% url 'agregar_proveedor' %}" class="btn btn-success mb-3"><i class="bi bi-plus-circle"></i> Agregar Proveedor</a>
+  {% if proveedores %}
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Contacto</th>
+          <th>Teléfono</th>
+          <th>Email</th>
+          <th>Dirección</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for proveedor in proveedores %}
+        <tr>
+          <td>{{ proveedor.nombre }}</td>
+          <td>{{ proveedor.contacto|default:"N/A" }}</td>
+          <td>{{ proveedor.telefono|default:"N/A" }}</td>
+          <td>{{ proveedor.email|default:"N/A" }}</td>
+          <td>{{ proveedor.direccion|default:"N/A"|truncatechars:50 }}</td>
+          <td>
+            <a class="btn btn-sm btn-info me-1" href="{% url 'actualizar_proveedor' proveedor.pk %}"><i class="bi bi-pencil-square"></i> Editar</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'borrar_proveedor' proveedor.pk %}"><i class="bi bi-trash"></i> Borrar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="alert alert-info mt-3" role="alert">
+    No hay proveedores registrados. ¡Empieza agregando uno!
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

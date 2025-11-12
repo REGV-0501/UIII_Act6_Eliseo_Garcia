@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Actualizar Empleado{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Editar Empleado</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre</label>
+      <input type="text" name="nombre" id="nombre" value="{{ empleado.nombre }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="apellido" class="form-label">Apellido</label>
+      <input type="text" name="apellido" id="apellido" value="{{ empleado.apellido|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="fecha_contratacion" class="form-label">Fecha de Contratación</label>
+      <input type="date" name="fecha_contratacion" id="fecha_contratacion" value="{{ empleado.fecha_contratacion|date:'Y-m-d'|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="telefono" class="form-label">Teléfono</label>
+      <input type="text" name="telefono" id="telefono" value="{{ empleado.telefono|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" name="email" id="email" value="{{ empleado.email|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="direccion" class="form-label">Dirección</label>
+      <textarea name="direccion" id="direccion" class="form-control">{{ empleado.direccion|default:"" }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label for="salario" class="form-label">Salario</label>
+      <input type="number" name="salario" id="salario" value="{{ empleado.salario }}" class="form-control" step="0.01">
+    </div>
+    <div class="mb-3">
+      <label for="rol" class="form-label">Rol</label>
+      <input type="text" name="rol" id="rol" value="{{ empleado.rol|default:"" }}" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary me-2">Actualizar Empleado</button>
+    <a href="{% url 'ver_empleados' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Asignar Ingrediente a Producto{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Asignar Ingrediente a Producto (Receta Detalle)</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="id_producto" class="form-label">Producto</label>
+      <select class="form-select" id="id_producto" name="id_producto" required>
+        <option value="">-- Seleccione un producto --</option>
+        {% for producto in productos %}
+          <option value="{{ producto.pk }}">{{ producto.nombre }}</option>
+        {% empty %}
+          <option value="" disabled>No hay productos disponibles.</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="id_ingrediente" class="form-label">Ingrediente</label>
+      <select class="form-select" id="id_ingrediente" name="id_ingrediente" required>
+        <option value="">-- Seleccione un ingrediente --</option>
+        {% for ingrediente in ingredientes %}
+          <option value="{{ ingrediente.pk }}">{{ ingrediente.nombre_ingrediente }} ({{ ingrediente.unidad_medida }})</option>
+        {% empty %}
+          <option value="" disabled>No hay ingredientes disponibles.</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="cantidad_necesaria" class="form-label">Cantidad Necesaria</label>
+      <input type="number" name="cantidad_necesaria" id="cantidad_necesaria" class="form-control" step="0.001" value="0.000" min="0" required>
+    </div>
+    <button type="submit" class="btn btn-primary me-2">Guardar Asignación</button>
+    <a href="{% url 'ver_recetas' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

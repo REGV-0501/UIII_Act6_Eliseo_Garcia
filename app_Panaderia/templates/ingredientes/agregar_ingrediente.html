@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Agregar Ingrediente{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Agregar Nuevo Ingrediente</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="nombre_ingrediente" class="form-label">Nombre del Ingrediente</label>
+      <input type="text" name="nombre_ingrediente" id="nombre_ingrediente" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="unidad_medida" class="form-label">Unidad de Medida</label>
+      <input type="text" name="unidad_medida" id="unidad_medida" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="stock_actual" class="form-label">Stock Actual</label>
+      <input type="number" name="stock_actual" id="stock_actual" class="form-control" value="0" min="0" required>
+    </div>
+    <div class="mb-3">
+      <label for="stock_minimo" class="form-label">Stock Mínimo</label>
+      <input type="number" name="stock_minimo" id="stock_minimo" class="form-control" value="0" min="0" required>
+    </div>
+    <div class="mb-3">
+      <label for="id_proveedor" class="form-label">Proveedor</label>
+      <select class="form-select" id="id_proveedor" name="id_proveedor">
+        <option value="">-- Seleccione un proveedor --</option>
+        {% for proveedor in proveedores %}
+          <option value="{{ proveedor.pk }}">{{ proveedor.nombre }}</option>
+        {% empty %}
+          <option value="" disabled>No hay proveedores disponibles.</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary me-2">Guardar Ingrediente</button>
+    <a href="{% url 'ver_ingredientes' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

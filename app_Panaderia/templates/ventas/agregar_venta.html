@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Crear Nueva Venta{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Crear Nueva Venta</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="id_cliente" class="form-label">Cliente</label>
+      <select class="form-select" id="id_cliente" name="id_cliente">
+        <option value="">-- Seleccione un cliente --</option>
+        {% for cliente in clientes %}
+          <option value="{{ cliente.pk }}">{{ cliente.nombre }} {{ cliente.apellido|default:"" }}</option>
+        {% empty %}
+          <option value="" disabled>No hay clientes disponibles.</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="id_empleado" class="form-label">Empleado</label>
+      <select class="form-select" id="id_empleado" name="id_empleado">
+        <option value="">-- Seleccione un empleado --</option>
+        {% for empleado in empleados %}
+          <option value="{{ empleado.pk }}">{{ empleado.nombre }} {{ empleado.apellido|default:"" }}</option>
+        {% empty %}
+          <option value="" disabled>No hay empleados disponibles.</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="metodo_pago" class="form-label">Método de Pago</label>
+      <select class="form-select" id="metodo_pago" name="metodo_pago" required>
+        {% for value, label in metodos_pago %}
+          <option value="{{ value }}" {% if value == 'efectivo' %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary me-2">Crear Venta y Añadir Productos</button>
+    <a href="{% url 'ver_ventas' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Actualizar Proveedor{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="card-title mb-4">Editar Proveedor</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre del Proveedor</label>
+      <input type="text" name="nombre" id="nombre" value="{{ proveedor.nombre }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="contacto" class="form-label">Persona de Contacto</label>
+      <input type="text" name="contacto" id="contacto" value="{{ proveedor.contacto|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="telefono" class="form-label">Teléfono</label>
+      <input type="text" name="telefono" id="telefono" value="{{ proveedor.telefono|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" name="email" id="email" value="{{ proveedor.email|default:"" }}" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="direccion" class="form-label">Dirección</label>
+      <textarea name="direccion" id="direccion" class="form-control">{{ proveedor.direccion|default:"" }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary me-2">Actualizar Proveedor</button>
+    <a href="{% url 'ver_proveedores' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
